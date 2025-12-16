@@ -179,35 +179,35 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6 px-4 py-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl md:text-4xl font-bold">Checkout</h1>
-        <p className="text-muted-foreground">Complete your order below</p>
+    <div className="max-w-7xl mx-auto space-y-4 sm:space-y-6 px-3 sm:px-4 py-4 sm:py-6">
+      <div className="space-y-1 sm:space-y-2">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">Checkout</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">Complete your order below</p>
       </div>
 
       {error && (
         <Card className="border-destructive bg-destructive/5 animate-in slide-in-from-top-2">
-          <CardContent className="p-4 flex items-start gap-3">
-            <AlertCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
-            <div className="flex-1">
-              <p className="font-semibold text-destructive mb-1">Error</p>
-              <p className="text-sm text-destructive/90">{error}</p>
+          <CardContent className="p-3 sm:p-4 flex items-start gap-2 sm:gap-3">
+            <AlertCircle className="h-4 w-4 sm:h-5 sm:w-5 text-destructive shrink-0 mt-0.5" />
+            <div className="flex-1 min-w-0">
+              <p className="text-sm sm:text-base font-semibold text-destructive mb-1">Error</p>
+              <p className="text-xs sm:text-sm text-destructive/90 break-words">{error}</p>
             </div>
           </CardContent>
         </Card>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2 space-y-4 sm:space-y-6">
             <Card>
-              <CardHeader>
-                <CardTitle className="text-xl">Shipping Information</CardTitle>
+              <CardHeader className="p-4 sm:p-6">
+                <CardTitle className="text-lg sm:text-xl">Shipping Information</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
+              <CardContent className="p-4 sm:p-6 space-y-4">
+                <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="email">
+                    <Label htmlFor="email" className="text-sm sm:text-base">
                       Email <span className="text-destructive">*</span>
                     </Label>
                     <Input
@@ -216,18 +216,18 @@ export default function CheckoutPage() {
                       placeholder="your.email@example.com"
                       value={formData.email}
                       onChange={(e) => handleChange('email', e.target.value)}
-                      className={errors.email ? 'border-destructive focus-visible:ring-destructive' : ''}
+                      className={`text-base sm:text-sm ${errors.email ? 'border-destructive focus-visible:ring-destructive' : ''}`}
                       disabled={loading}
                     />
                     {errors.email && (
-                      <p className="text-sm text-destructive flex items-center gap-1">
-                        <AlertCircle className="h-3 w-3" />
-                        {errors.email}
+                      <p className="text-xs sm:text-sm text-destructive flex items-center gap-1">
+                        <AlertCircle className="h-3 w-3 shrink-0" />
+                        <span className="break-words">{errors.email}</span>
                       </p>
                     )}
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="name">
+                    <Label htmlFor="name" className="text-sm sm:text-base">
                       Full Name <span className="text-destructive">*</span>
                     </Label>
                     <Input
@@ -235,19 +235,19 @@ export default function CheckoutPage() {
                       placeholder="John Doe"
                       value={formData.name}
                       onChange={(e) => handleChange('name', e.target.value)}
-                      className={errors.name ? 'border-destructive focus-visible:ring-destructive' : ''}
+                      className={`text-base sm:text-sm ${errors.name ? 'border-destructive focus-visible:ring-destructive' : ''}`}
                       disabled={loading}
                     />
                     {errors.name && (
-                      <p className="text-sm text-destructive flex items-center gap-1">
-                        <AlertCircle className="h-3 w-3" />
-                        {errors.name}
+                      <p className="text-xs sm:text-sm text-destructive flex items-center gap-1">
+                        <AlertCircle className="h-3 w-3 shrink-0" />
+                        <span className="break-words">{errors.name}</span>
                       </p>
                     )}
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="street">
+                  <Label htmlFor="street" className="text-sm sm:text-base">
                     Street Address <span className="text-destructive">*</span>
                   </Label>
                   <Input
@@ -255,19 +255,19 @@ export default function CheckoutPage() {
                     placeholder="123 Main Street"
                     value={formData.street}
                     onChange={(e) => handleChange('street', e.target.value)}
-                    className={errors.street ? 'border-destructive focus-visible:ring-destructive' : ''}
+                    className={`text-base sm:text-sm ${errors.street ? 'border-destructive focus-visible:ring-destructive' : ''}`}
                     disabled={loading}
                   />
                   {errors.street && (
-                    <p className="text-sm text-destructive flex items-center gap-1">
-                      <AlertCircle className="h-3 w-3" />
-                      {errors.street}
+                    <p className="text-xs sm:text-sm text-destructive flex items-center gap-1">
+                      <AlertCircle className="h-3 w-3 shrink-0" />
+                      <span className="break-words">{errors.street}</span>
                     </p>
                   )}
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="city">
+                    <Label htmlFor="city" className="text-sm sm:text-base">
                       City <span className="text-destructive">*</span>
                     </Label>
                     <Input
@@ -275,18 +275,18 @@ export default function CheckoutPage() {
                       placeholder="New York"
                       value={formData.city}
                       onChange={(e) => handleChange('city', e.target.value)}
-                      className={errors.city ? 'border-destructive focus-visible:ring-destructive' : ''}
+                      className={`text-base sm:text-sm ${errors.city ? 'border-destructive focus-visible:ring-destructive' : ''}`}
                       disabled={loading}
                     />
                     {errors.city && (
-                      <p className="text-sm text-destructive flex items-center gap-1">
-                        <AlertCircle className="h-3 w-3" />
-                        {errors.city}
+                      <p className="text-xs sm:text-sm text-destructive flex items-center gap-1">
+                        <AlertCircle className="h-3 w-3 shrink-0" />
+                        <span className="break-words">{errors.city}</span>
                       </p>
                     )}
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="state">
+                    <Label htmlFor="state" className="text-sm sm:text-base">
                       State <span className="text-destructive">*</span>
                     </Label>
                     <Input
@@ -294,20 +294,20 @@ export default function CheckoutPage() {
                       placeholder="NY"
                       value={formData.state}
                       onChange={(e) => handleChange('state', e.target.value)}
-                      className={errors.state ? 'border-destructive focus-visible:ring-destructive' : ''}
+                      className={`text-base sm:text-sm ${errors.state ? 'border-destructive focus-visible:ring-destructive' : ''}`}
                       disabled={loading}
                     />
                     {errors.state && (
-                      <p className="text-sm text-destructive flex items-center gap-1">
-                        <AlertCircle className="h-3 w-3" />
-                        {errors.state}
+                      <p className="text-xs sm:text-sm text-destructive flex items-center gap-1">
+                        <AlertCircle className="h-3 w-3 shrink-0" />
+                        <span className="break-words">{errors.state}</span>
                       </p>
                     )}
                   </div>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="zipCode">
+                    <Label htmlFor="zipCode" className="text-sm sm:text-base">
                       Zip Code <span className="text-destructive">*</span>
                     </Label>
                     <Input
@@ -315,18 +315,18 @@ export default function CheckoutPage() {
                       placeholder="10001"
                       value={formData.zipCode}
                       onChange={(e) => handleChange('zipCode', e.target.value)}
-                      className={errors.zipCode ? 'border-destructive focus-visible:ring-destructive' : ''}
+                      className={`text-base sm:text-sm ${errors.zipCode ? 'border-destructive focus-visible:ring-destructive' : ''}`}
                       disabled={loading}
                     />
                     {errors.zipCode && (
-                      <p className="text-sm text-destructive flex items-center gap-1">
-                        <AlertCircle className="h-3 w-3" />
-                        {errors.zipCode}
+                      <p className="text-xs sm:text-sm text-destructive flex items-center gap-1">
+                        <AlertCircle className="h-3 w-3 shrink-0" />
+                        <span className="break-words">{errors.zipCode}</span>
                       </p>
                     )}
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="country">
+                    <Label htmlFor="country" className="text-sm sm:text-base">
                       Country <span className="text-destructive">*</span>
                     </Label>
                     <Input
@@ -334,13 +334,13 @@ export default function CheckoutPage() {
                       placeholder="United States"
                       value={formData.country}
                       onChange={(e) => handleChange('country', e.target.value)}
-                      className={errors.country ? 'border-destructive focus-visible:ring-destructive' : ''}
+                      className={`text-base sm:text-sm ${errors.country ? 'border-destructive focus-visible:ring-destructive' : ''}`}
                       disabled={loading}
                     />
                     {errors.country && (
-                      <p className="text-sm text-destructive flex items-center gap-1">
-                        <AlertCircle className="h-3 w-3" />
-                        {errors.country}
+                      <p className="text-xs sm:text-sm text-destructive flex items-center gap-1">
+                        <AlertCircle className="h-3 w-3 shrink-0" />
+                        <span className="break-words">{errors.country}</span>
                       </p>
                     )}
                   </div>
@@ -349,18 +349,18 @@ export default function CheckoutPage() {
             </Card>
 
             <Card>
-              <CardHeader>
-                <CardTitle className="text-xl">Order Items</CardTitle>
+              <CardHeader className="p-4 sm:p-6">
+                <CardTitle className="text-lg sm:text-xl">Order Items</CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
+              <CardContent className="p-4 sm:p-6">
+                <div className="space-y-3 sm:space-y-4">
                   {items.map((item) => (
                     <div
                       key={item.productId}
-                      className="flex items-center justify-between gap-4 p-3 rounded-lg bg-muted/50"
+                      className="flex items-center justify-between gap-3 sm:gap-4 p-3 rounded-lg bg-muted/50"
                     >
-                      <div className="flex items-center gap-4 min-w-0 flex-1">
-                        <div className="w-16 h-16 bg-background rounded-lg overflow-hidden flex-shrink-0 relative">
+                      <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 bg-background rounded-lg overflow-hidden flex-shrink-0 relative">
                           {item.imageUrl ? (
                             <>
                               <img
@@ -380,23 +380,23 @@ export default function CheckoutPage() {
                                 }}
                               />
                               <div className="image-fallback w-full h-full absolute inset-0 flex items-center justify-center" style={{ display: 'none' }}>
-                                <ShoppingBag className="h-6 w-6 text-muted-foreground" />
+                                <ShoppingBag className="h-4 w-4 sm:h-6 sm:w-6 text-muted-foreground" />
                               </div>
                             </>
                           ) : (
                             <div className="w-full h-full flex items-center justify-center">
-                              <ShoppingBag className="h-6 w-6 text-muted-foreground" />
+                              <ShoppingBag className="h-4 w-4 sm:h-6 sm:w-6 text-muted-foreground" />
                             </div>
                           )}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-medium truncate">{item.name}</p>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-sm sm:text-base font-medium truncate">{item.name}</p>
+                          <p className="text-xs sm:text-sm text-muted-foreground">
                             Qty: {item.quantity} × ${item.price.toFixed(2)}
                           </p>
                         </div>
                       </div>
-                      <p className="font-semibold text-lg shrink-0">
+                      <p className="font-semibold text-base sm:text-lg shrink-0">
                         ${(item.price * item.quantity).toFixed(2)}
                       </p>
                     </div>
@@ -407,33 +407,33 @@ export default function CheckoutPage() {
           </div>
 
           <div className="lg:col-span-1">
-            <Card className="sticky top-6">
-              <CardHeader>
-                <CardTitle className="text-xl">Order Summary</CardTitle>
+            <Card className="sticky top-4 sm:top-6 lg:top-6">
+              <CardHeader className="p-4 sm:p-6">
+                <CardTitle className="text-lg sm:text-xl">Order Summary</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="p-4 sm:p-6 space-y-4">
                 <div className="space-y-3">
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Subtotal ({items.length} items)</span>
-                    <span className="font-medium">${getTotalPrice().toFixed(2)}</span>
+                    <span className="text-muted-foreground text-xs sm:text-sm">Subtotal ({items.length} items)</span>
+                    <span className="font-medium text-xs sm:text-sm">${getTotalPrice().toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Shipping</span>
-                    <span className="font-medium text-green-600">Free</span>
+                    <span className="text-muted-foreground text-xs sm:text-sm">Shipping</span>
+                    <span className="font-medium text-green-600 text-xs sm:text-sm">Free</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Tax</span>
-                    <span className="font-medium">$0.00</span>
+                    <span className="text-muted-foreground text-xs sm:text-sm">Tax</span>
+                    <span className="font-medium text-xs sm:text-sm">$0.00</span>
                   </div>
                 </div>
                 <div className="border-t pt-4 space-y-4">
-                  <div className="flex justify-between text-lg font-bold">
+                  <div className="flex justify-between text-base sm:text-lg font-bold">
                     <span>Total</span>
-                    <span className="text-xl">${getTotalPrice().toFixed(2)}</span>
+                    <span className="text-lg sm:text-xl">${getTotalPrice().toFixed(2)}</span>
                   </div>
                   <Button
                     type="submit"
-                    className="w-full"
+                    className="w-full text-sm sm:text-base"
                     size="lg"
                     disabled={loading}
                   >
